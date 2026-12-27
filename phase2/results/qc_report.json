@@ -1,0 +1,64 @@
+{
+  "thresholds": {
+    "calibration_source": "development sessions only",
+    "calibration_quantile_lower_tail": 0.05,
+    "minimum_trials": 404,
+    "minimum_accuracy_100": 0.9048716193084559,
+    "minimum_biased_blocks": 1,
+    "accuracy_definition": "correct left/right choices at abs(contrastRight-contrastLeft)=1 divided by answered left/right choices at that contrast; no-go excluded",
+    "trial_count_definition": "all rows in the session trial table",
+    "biased_block_definition": "a contiguous run where probabilityLeft is 0.2 or 0.8"
+  },
+  "by_split": {
+    "dev": {
+      "sessions_total": 330,
+      "mice_total": 103,
+      "sessions_pass": 300,
+      "mice_with_at_least_one_passing_session": 97,
+      "sessions_removed_any_rule": 30,
+      "mice_fully_removed_all_sessions": 6,
+      "removed_by_rule": {
+        "minimum_trials": {
+          "sessions": 17,
+          "mice_with_any_failed_session": 14,
+          "mice_fully_removed_all_sessions": 2
+        },
+        "minimum_accuracy_100": {
+          "sessions": 17,
+          "mice_with_any_failed_session": 17,
+          "mice_fully_removed_all_sessions": 5
+        },
+        "biased_blocks_absent": {
+          "sessions": 0,
+          "mice_with_any_failed_session": 0,
+          "mice_fully_removed_all_sessions": 0
+        }
+      }
+    },
+    "test": {
+      "sessions_total": 213,
+      "mice_total": 50,
+      "sessions_pass": 126,
+      "mice_with_at_least_one_passing_session": 34,
+      "sessions_removed_any_rule": 87,
+      "mice_fully_removed_all_sessions": 16,
+      "removed_by_rule": {
+        "minimum_trials": {
+          "sessions": 55,
+          "mice_with_any_failed_session": 30,
+          "mice_fully_removed_all_sessions": 5
+        },
+        "minimum_accuracy_100": {
+          "sessions": 65,
+          "mice_with_any_failed_session": 31,
+          "mice_fully_removed_all_sessions": 12
+        },
+        "biased_blocks_absent": {
+          "sessions": 5,
+          "mice_with_any_failed_session": 3,
+          "mice_fully_removed_all_sessions": 1
+        }
+      }
+    }
+  }
+}

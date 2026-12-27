@@ -1,0 +1,10 @@
+{
+  "calibration_source": "development sessions only",
+  "calibration_quantile_lower_tail": 0.05,
+  "minimum_trials": 404,
+  "minimum_accuracy_100": 0.9048716193084559,
+  "minimum_biased_blocks": 1,
+  "accuracy_definition": "correct left/right choices at abs(contrastRight-contrastLeft)=1 divided by answered left/right choices at that contrast; no-go excluded",
+  "trial_count_definition": "all rows in the session trial table",
+  "biased_block_definition": "a contiguous run where probabilityLeft is 0.2 or 0.8"
+}
