@@ -36,15 +36,19 @@ def inputs(d, theta, use):
     return np.concatenate([M.contrast_onehot(d), M.prior_inputs(d, theta, use)], -1)
 
 
-def fit_belief(tr, use, seed):
+def fit_belief(tr, use, seed, start=None, iters=GEM_ITERS):
     """Generalised EM: states, weights AND recursion parameters are learned together."""
-    theta, _ = M.fit_prior_model(tr, use)                        # starting point only
-    P = M.Packed(tr, inputs(tr, theta, use))
-    m = M.fit_glmhmm(P, 2, restarts=RESTARTS, seed=seed, n_iter=20 if QUICK else 300)
-    W, pi, A = m["W"], m["pi"], m["A"]
+    if start is None:
+        theta, _ = M.fit_prior_model(tr, use)                    # starting point only
+        P = M.Packed(tr, inputs(tr, theta, use))
+        m = M.fit_glmhmm(P, 2, restarts=RESTARTS, seed=seed, n_iter=20 if QUICK else 300)
+    else:                                                        # warm start (bootstrap)
+        theta, m = start[0].copy(), start[1]
+        P = M.Packed(tr, inputs(tr, theta, use))
+    W, pi, A = m["W"].copy(), m["pi"], m["A"]
     free = [i for i, c in enumerate("AAB") if c in use]
     old = -np.inf
-    for _ in range(GEM_ITERS):
+    for _ in range(iters):
         gamma, xi, ll = M.e_step(P, M.emission_loglik(P, W), pi, A)
         obj = ll - M.RIDGE / 2 * (W ** 2).sum() + np.log(A).sum() + np.log(pi).sum()
         if obj - old < 1e-6 * abs(obj):

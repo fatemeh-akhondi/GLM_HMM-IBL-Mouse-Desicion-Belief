@@ -28,6 +28,29 @@ To download from the source: `list_sessions.py`, then `fetch_trials.py` (public 
 Phase 1) and 50 test mice that were never analysed and are reserved for Phase 3.
 Cross-validation folds are `GroupKFold(5)` over the development mice.
 
+**ablations.** 
+| Command | Output in `results/` |
+|---|---|
+| `python run_ablations.py` | `ablations/`: paired tests, per-mouse log-likelihood, parameters |
+
+**state block track.**
+| Command | Output in `results/` |
+|---|---|
+| `python table5_belief.py` | `table5/`: state table, mouse bootstrap, draft paragraph |
+
+
+| Script | Parameter | Effect |
+|---|---|---|
+| `run_ablations.py` | (none) | all mice, with and without low-performance sessions |
+| `run_ablations.py` | `--all-only` | skip the run without low-performance sessions |
+| `run_ablations.py` | `--pilot` | random third of the mice, first look only; adds `_pilot` to the folder |
+| `run_ablations.py` | `--quick` | smoke test, not reportable; adds `_quick` to the folder |
+| `table5_belief.py` | (none) | 200 bootstrap refits |
+| `table5_belief.py` | `--boot=N` | N bootstrap refits |
+| `table5_belief.py` | `--quick` | smoke test (4 refits by default), not reportable; writes to `table5_quick/` |
+
+
+Delete the output folder after changing the model or data, because finished fits are reused.
 
 ## Session-quality control (required before Phase 3)
 
