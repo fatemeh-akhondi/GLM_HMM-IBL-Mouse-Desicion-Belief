@@ -22,7 +22,8 @@ for model, short in [("GLM-HMM (Phase 2)", "GLM-HMM"), ("Belief-GLM-HMM", "Belie
 # the paragraph's wording depends on these, so stop if a new run changes them
 bel = t.loc["Belief-GLM-HMM"]
 assert bel.loc[1, ("gain", "mean")] > bel.loc[2, ("gain", "mean")]
-assert q.lo["gain, higher-gain minus other"] > 0 and q.lo["beta_B, higher-gain minus other"] > 0
+assert q.lo["gain, higher-gain minus other"] > 0
+assert q.lo["beta_B, higher-gain minus other"] < 0 < q.hi["beta_B, higher-gain minus other"]
 assert q.lo["abs bias, higher-gain minus other"] < 0 < q.hi["abs bias, higher-gain minus other"]
 assert q.lo["beta_B - beta_A, state 1"] > 0 and q.lo["beta_B - beta_A, state 2"] > 0
 
